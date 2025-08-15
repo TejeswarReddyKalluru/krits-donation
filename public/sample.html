@@ -1,0 +1,164 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nutrition Information</title>
+   
+</head>
+<style>
+    *{
+        margin: 0;
+    }
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f0f0f0;
+       
+    }
+    .container {
+        width: 50%;
+        margin: auto;
+        padding: 20px;
+        background-color: white;
+        border-radius: 8px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        
+    }
+    h1 {
+        text-align: center;
+    }
+    label {
+        display: block;
+        margin-top: 10px;
+    }
+    input, select, button {
+        width: 100%;
+        padding: 10px;
+        margin-top: 5px;
+        margin-bottom: 15px;
+    }
+    button {
+        background-color: #007BFF;
+        color: white;
+        border: none;
+        cursor: pointer;
+    }
+    button:hover {
+        background-color: #0056b3;
+    }
+    .hidden {
+        display: none;
+    }
+    .heading{
+        background-color: green;
+        padding: 20px;
+        
+
+        
+     
+     
+      
+       
+    }
+    .heading h1{
+        color: white;
+
+    }
+    tr{
+        background-color: white;
+        color: black;
+
+    }
+    
+   
+</style>
+<body>
+    <div class="heading">
+        <h1>Krits Foundation</h1>
+    </div>   
+    <div class="container">
+        <h1>Nutrition Information</h1>
+        <form id="nutrition-form">
+            <label for="name">Name:</label>
+            <input type="text" id="name" name="name" required>
+            
+            <label for="age">Age:</label>
+            <input type="number" id="age" name="age" required>
+            
+            <label for="gender">Gender:</label>
+            <select id="gender" name="gender" required>
+                <option value="male">Male</option>
+                <option value="female">Female</option>
+            </select>
+            
+            <button type="button" onclick="showNutrition()">Submit</button>
+        </form>
+        
+        <div id="nutrition-details" class="hidden">
+            <h2>Nutrition Details</h2>
+            <p id="nutrition-output"></p>
+        </div>
+    </div>
+    <script>
+        const nutritionData = [
+            {"age":"1 - 3","gender":"male","Calorie level(s)":"1000","Protein":"13","Fat":"","Carbohydrate":"130","Dietary Fiber, g":"14","Saturated fat, %kcal":"10%","Linoleic acid, g":"7","Linolenic acid, g":"0.7","Calcium, mg":"700","Iron, mg":"7","Magnesium, mg":"80","Phosphorus, mg":"460","Potassium, mg":"3000","Sodium, mg":"1500","Zinc, mg":"3","Copper, mg":"0.34","Manganese, mg":"1.2","Selenium, mg":"20","Vitamin A, mg_RAE":"300","Vitamin E, mg AT":"6","Vitamin D, IU":"600","Vitamin C, mg":"15","Thiamin, mg":"0.5","Riboflavin, mg":"0.5","Niacin, mg":"6","Vitamin B-6, mg":"0.5","Vitamin B-12, mg":"0.9","Choline, mg":"200","Vitamin K, mg":"30","Folate, mg_DFE":"150"},
+            {"age":"1 - 3","gender":"female","Calorie level(s)":"1000","Protein":"13","Fat":"","Carbohydrate":"130","Dietary Fiber, g":"14","Saturated fat, %kcal":"10%","Linoleic acid, g":"7","Linolenic acid, g":"0.7","Calcium, mg":"700","Iron, mg":"7","Magnesium, mg":"80","Phosphorus, mg":"460","Potassium, mg":"3000","Sodium, mg":"1500","Zinc, mg":"3","Copper, mg":"0.34","Manganese, mg":"1.2","Selenium, mg":"20","Vitamin A, mg_RAE":"300","Vitamin E, mg AT":"6","Vitamin D, IU":"600","Vitamin C, mg":"15","Thiamin, mg":"0.5","Riboflavin, mg":"0.5","Niacin, mg":"6","Vitamin B-6, mg":"0.5","Vitamin B-12, mg":"0.9","Choline, mg":"200","Vitamin K, mg":"30","Folate, mg_DFE":"150"},
+            {"age":"4 - 8","gender":"male","Calorie level(s)":"1200","Protein":"19","Fat":"","Carbohydrate":"130","Dietary Fiber, g":"16.8","Saturated fat, %kcal":"10%","Linoleic acid, g":"10","Linolenic acid, g":"0.9","Calcium, mg":"1000","Iron, mg":"10","Magnesium, mg":"130","Phosphorus, mg":"500","Potassium, mg":"3800","Sodium, mg":"1900","Zinc, mg":"5","Copper, mg":"0.44","Manganese, mg":"1.5","Selenium, mg":"30","Vitamin A, mg_RAE":"400","Vitamin E, mg AT":"7","Vitamin D, IU":"600","Vitamin C, mg":"25","Thiamin, mg":"0.6","Riboflavin, mg":"0.6","Niacin, mg":"8","Vitamin B-6, mg":"0.6","Vitamin B-12, mg":"1.2","Choline, mg":"250","Vitamin K, mg":"55","Folate, mg_DFE":"200"},
+            {"age":"4 - 8","gender":"female","Calorie level(s)":"1200","Protein":"19","Fat":"","Carbohydrate":"130","Dietary Fiber, g":"16.8","Saturated fat, %kcal":"10%","Linoleic acid, g":"10","Linolenic acid, g":"0.9","Calcium, mg":"1000","Iron, mg":"10","Magnesium, mg":"130","Phosphorus, mg":"500","Potassium, mg":"3800","Sodium, mg":"1900","Zinc, mg":"5","Copper, mg":"0.44","Manganese, mg":"1.5","Selenium, mg":"30","Vitamin A, mg_RAE":"400","Vitamin E, mg AT":"7","Vitamin D, IU":"600","Vitamin C, mg":"25","Thiamin, mg":"0.6","Riboflavin, mg":"0.6","Niacin, mg":"8","Vitamin B-6, mg":"0.6","Vitamin B-12, mg":"1.2","Choline, mg":"250","Vitamin K, mg":"55","Folate, mg_DFE":"200"},
+            {"age":"9--13","gender":"male","Calorie level(s)":"1800","Protein":"34","Fat":"","Carbohydrate":"130","Dietary Fiber, g":"25.2","Saturated fat, %kcal":"10%","Linoleic acid, g":"12","Linolenic acid, g":"1.2","Calcium, mg":"1300","Iron, mg":"8","Magnesium, mg":"240","Phosphorus, mg":"1250","Potassium, mg":"4500","Sodium, mg":"2200","Zinc, mg":"8","Copper, mg":"0.7","Manganese, mg":"1.6","Selenium, mg":"40","Vitamin A, mg_RAE":"600","Vitamin E, mg AT":"11","Vitamin D, IU":"600","Vitamin C, mg":"45","Thiamin, mg":"0.9","Riboflavin, mg":"0.9","Niacin, mg":"12","Vitamin B-6, mg":"1","Vitamin B-12, mg":"1.8","Choline, mg":"375","Vitamin K, mg":"60","Folate, mg_DFE":"300"},
+            {"age":"9--13","gender":"female","Calorie level(s)":"1600","Protein":"34","Fat":"","Carbohydrate":"130","Dietary Fiber, g":"22.4","Saturated fat, %kcal":"10%","Linoleic acid, g":"10","Linolenic acid, g":"1","Calcium, mg":"1300","Iron, mg":"8","Magnesium, mg":"240","Phosphorus, mg":"1250","Potassium, mg":"4500","Sodium, mg":"2200","Zinc, mg":"8","Copper, mg":"0.7","Manganese, mg":"1.6","Selenium, mg":"40","Vitamin A, mg_RAE":"600","Vitamin E, mg AT":"11","Vitamin D, IU":"600","Vitamin C, mg":"45","Thiamin, mg":"0.9","Riboflavin, mg":"0.9","Niacin, mg":"12","Vitamin B-6, mg":"1","Vitamin B-12, mg":"1.8","Choline, mg":"375","Vitamin K, mg":"60","Folate, mg_DFE":"300"},
+            {"age":"14-18","gender":"male","Calorie level(s)":"2400, 2800,","Protein":"52","Fat":"","Carbohydrate":"130","Dietary Fiber, g":"33.6","Saturated fat, %kcal":"10%","Linoleic acid, g":"17","Linolenic acid, g":"1.6","Calcium, mg":"1300","Iron, mg":"11","Magnesium, mg":"410","Phosphorus, mg":"1250","Potassium, mg":"4700","Sodium, mg":"2300","Zinc, mg":"11","Copper, mg":"0.89","Manganese, mg":"2.2","Selenium, mg":"55","Vitamin A, mg_RAE":"900","Vitamin E, mg AT":"15","Vitamin D, IU":"600","Vitamin C, mg":"75","Thiamin, mg":"1.2","Riboflavin, mg":"1.3","Niacin, mg":"16","Vitamin B-6, mg":"1.3","Vitamin B-12, mg":"2.4","Choline, mg":"550","Vitamin K, mg":"75","Folate, mg_DFE":"400"},
+            {"age":"14-18","gender":"female","Calorie level(s)":"1800","Protein":"46","Fat":"","Carbohydrate":"130","Dietary Fiber, g":"25.2","Saturated fat, %kcal":"10%","Linoleic acid, g":"11","Linolenic acid, g":"1.1","Calcium, mg":"1300","Iron, mg":"15","Magnesium, mg":"360","Phosphorus, mg":"1250","Potassium, mg":"4700","Sodium, mg":"2300","Zinc, mg":"9","Copper, mg":"0.89","Manganese, mg":"1.6","Selenium, mg":"55","Vitamin A, mg_RAE":"700","Vitamin E, mg AT":"15","Vitamin D, IU":"600","Vitamin C, mg":"65","Thiamin, mg":"1","Riboflavin, mg":"1","Niacin, mg":"14","Vitamin B-6, mg":"1.2","Vitamin B-12, mg":"2.4","Choline, mg":"400","Vitamin K, mg":"75","Folate, mg_DFE":"400"},
+            {"age":"19-30","gender":"male","Calorie level(s)":"2200, 2800,","Protein":"56","Fat":"","Carbohydrate":"130","Dietary Fiber, g":"33.6","Saturated fat, %kcal":"10%","Linoleic acid, g":"17","Linolenic acid, g":"1.6","Calcium, mg":"1000","Iron, mg":"8","Magnesium, mg":"400","Phosphorus, mg":"700","Potassium, mg":"4700","Sodium, mg":"2300","Zinc, mg":"11","Copper, mg":"0.9","Manganese, mg":"2.3","Selenium, mg":"55","Vitamin A, mg_RAE":"900","Vitamin E, mg AT":"15","Vitamin D, IU":"600","Vitamin C, mg":"90","Thiamin, mg":"1.2","Riboflavin, mg":"1.3","Niacin, mg":"16","Vitamin B-6, mg":"1.3","Vitamin B-12, mg":"2.4","Choline, mg":"550","Vitamin K, mg":"120","Folate, mg_DFE":"400"},
+            {"age":"19-30","gender":"female","Calorie level(s)":"2000","Protein":"46","Fat":"","Carbohydrate":"130","Dietary Fiber, g":"28","Saturated fat, %kcal":"10%","Linoleic acid, g":"12","Linolenic acid, g":"1.1","Calcium, mg":"1000","Iron, mg":"18","Magnesium, mg":"310","Phosphorus, mg":"700","Potassium, mg":"4700","Sodium, mg":"2300","Zinc, mg":"8","Copper, mg":"0.9","Manganese, mg":"1.8","Selenium, mg":"55","Vitamin A, mg_RAE":"700","Vitamin E, mg AT":"15","Vitamin D, IU":"600","Vitamin C, mg":"75","Thiamin, mg":"1.1","Riboflavin, mg":"1.1","Niacin, mg":"14","Vitamin B-6, mg":"1.3","Vitamin B-12, mg":"2.4","Choline, mg":"425","Vitamin K, mg":"90","Folate, mg_DFE":"400"},
+            {"age":"31-50","gender":"male","Calorie level(s)":"2400, 2600,","Protein":"56","Fat":"","Carbohydrate":"130","Dietary Fiber, g":"30.8","Saturated fat, %kcal":"10%","Linoleic acid, g":"17","Linolenic acid, g":"1.6","Calcium, mg":"1000","Iron, mg":"8","Magnesium, mg":"420","Phosphorus, mg":"700","Potassium, mg":"4700","Sodium, mg":"2300","Zinc, mg":"11","Copper, mg":"0.9","Manganese, mg":"2.3","Selenium, mg":"55","Vitamin A, mg_RAE":"900","Vitamin E, mg AT":"15","Vitamin D, IU":"600","Vitamin C, mg":"90","Thiamin, mg":"1.2","Riboflavin, mg":"1.3","Niacin, mg":"16","Vitamin B-6, mg":"1.3","Vitamin B-12, mg":"2.4","Choline, mg":"550","Vitamin K, mg":"120","Folate, mg_DFE":"400"},
+            {"age":"31-50","gender":"female","Calorie level(s)":"1800","Protein":"46","Fat":"","Carbohydrate":"130","Dietary Fiber, g":"25.2","Saturated fat, %kcal":"10%","Linoleic acid, g":"12","Linolenic acid, g":"1.1","Calcium, mg":"1000","Iron, mg":"18","Magnesium, mg":"320","Phosphorus, mg":"700","Potassium, mg":"4700","Sodium, mg":"2300","Zinc, mg":"8","Copper, mg":"0.9","Manganese, mg":"1.8","Selenium, mg":"55","Vitamin A, mg_RAE":"700","Vitamin E, mg AT":"15","Vitamin D, IU":"600","Vitamin C, mg":"75","Thiamin, mg":"1.1","Riboflavin, mg":"1.1","Niacin, mg":"14","Vitamin B-6, mg":"1.3","Vitamin B-12, mg":"2.4","Choline, mg":"425","Vitamin K, mg":"90","Folate, mg_DFE":"400"},
+            {"age":"51+","gender":"male","Calorie level(s)":"2200","Protein":"56","Fat":"","Carbohydrate":"130","Dietary Fiber, g":"30.8","Saturated fat, %kcal":"10%","Linoleic acid, g":"14","Linolenic acid, g":"1.6","Calcium, mg":"1200","Iron, mg":"8","Magnesium, mg":"420","Phosphorus, mg":"700","Potassium, mg":"4700","Sodium, mg":"2300","Zinc, mg":"11","Copper, mg":"0.9","Manganese, mg":"2.3","Selenium, mg":"55","Vitamin A, mg_RAE":"900","Vitamin E, mg AT":"15","Vitamin D, IU":"600","Vitamin C, mg":"90","Thiamin, mg":"1.2","Riboflavin, mg":"1.3","Niacin, mg":"16","Vitamin B-6, mg":"1.7","Vitamin B-12, mg":"2.4","Choline, mg":"550","Vitamin K, mg":"120","Folate, mg_DFE":"400"},
+            {"age":"51+","gender":"female","Calorie level(s)":"1600","Protein":"46","Fat":"","Carbohydrate":"130","Dietary Fiber, g":"22.4","Saturated fat, %kcal":"10%","Linoleic acid, g":"11","Linolenic acid, g":"1.1","Calcium, mg":"1200","Iron, mg":"8","Magnesium, mg":"320","Phosphorus, mg":"700","Potassium, mg":"4700","Sodium, mg":"2300","Zinc, mg":"8","Copper, mg":"0.9","Manganese, mg":"1.8","Selenium, mg":"55","Vitamin A, mg_RAE":"700","Vitamin E, mg AT":"15","Vitamin D, IU":"600","Vitamin C, mg":"75","Thiamin, mg":"1.1","Riboflavin, mg":"1.1","Niacin, mg":"14","Vitamin B-6, mg":"1.5","Vitamin B-12, mg":"2.4","Choline, mg":"425","Vitamin K, mg":"90","Folate, mg_DFE":"400"}
+        ];
+
+        function showNutrition() {
+            const name = document.getElementById('name').value;
+            const age = parseInt(document.getElementById('age').value);
+            const gender = document.getElementById('gender').value;
+
+            let ageGroup = '';
+            if (age >= 1 && age <= 3) {
+                ageGroup = '1 - 3';
+            } else if (age >= 4 && age <= 8) {
+                ageGroup = '4 - 8';
+            } else if (age >= 9 && age <= 13) {
+                ageGroup = '9--13';
+            } else if (age >= 14 && age <= 18) {
+                ageGroup = '14-18';
+            } else if (age >= 19 && age <= 30) {
+                ageGroup = '19-30';
+            } else if (age >= 31 && age <= 50) {
+                ageGroup = '31-50';
+            } else if (age >= 51) {
+                ageGroup = '51+';
+            } else {
+                ageGroup = 'unknown';
+            }
+
+            const nutrition = nutritionData.find(item => item.age === ageGroup && item.gender === gender);
+
+            if (nutrition) {
+            const tableHeaders = Object.keys(nutrition);
+            const tableRows = tableHeaders.map(key => `<tr><td>${key.replace(/_/g, ' ')}</td><td>${nutrition[key]}</td></tr>`);
+
+            document.getElementById('nutrition-output').innerHTML = `
+                <table>
+                    ${tableRows.join('')}
+                </table>
+            `;
+            document.getElementById('nutrition-details').classList.remove('hidden');
+        } else {
+            document.getElementById('nutrition-output').innerText = 'Nutrition information not found for the given age group and gender.';
+            document.getElementById('nutrition-details').classList.remove('hidden');
+        }
+        }
+    </script>
+</body>
+</html>

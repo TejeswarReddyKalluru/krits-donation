@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Charity Donation Form</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0px;
+        }
+
+        .form-container {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            max-width: 600px;
+            width: 100%;
+            margin-top: 180vh;
+        }
+
+        .form-container h1 {
+            font-size: 1.2em;
+            margin-top: 20px;
+            color: black;
+            text-align: center;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        input, textarea, select, button {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 3px;
+            box-sizing: border-box;
+        }
+
+        .donation-amounts input[type="radio"] {
+            margin-right: 10px;
+        }
+
+        .donation-amounts label {
+            margin-right: 20px;
+        }
+
+        .terms {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .terms input {
+            margin-right: 10px;
+        }
+
+        .terms a {
+            color: #007bff;
+            text-decoration: none;
+        }
+
+        .terms a:hover {
+            text-decoration: underline;
+        }
+        .heading{
+            color: white;
+            
+            background-color: green;
+            padding: 5px;
+            /* font-size: 1.2em; */
+    
+            position: fixed;
+            width: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+}
+
+        button {
+            background-color: #28a745;
+            color: #fff;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #218838;
+        }
+
+        .receipt-container {
+            max-width: 600px;
+            margin: auto;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            display: none; 
+        }
+
+        .receipt-container h1 {
+            text-align: center;
+        }
+
+        .receipt-container p {
+            margin: 10px 0;
+        }
+
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            .receipt-container, .receipt-container * {
+                visibility: visible;
+            }
+            .receipt-container {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                height: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="heading">
+        <h1>
+            Krits Foundation
+        </h1>
+    </div> 
+    <div class="form-container">
+        <h1>Transform the Lives of Children</h1>
+        <p>(Your donation will help us serve hot, tasty and nutritious meals to children ensuring their health and well-being.)</p>
+        <form id="donation-form">
+            <label>Select Donation Amount:</label>
+            <div class="donation-amounts">
+                <input type="radio" id="amount-3000" name="amount" value="3000">
+                <label for="amount-3000">₹3000 feeds 2 children/year</label><br>
+
+                <input type="radio" id="amount-7500" name="amount" value="7500">
+                <label for="amount-7500">₹7500 feeds 5 children/year</label><br>
+
+                <input type="radio" id="amount-12000" name="amount" value="12000">
+                <label for="amount-12000">₹12000 feeds 8 children/year</label><br>
+
+                <input type="radio" id="amount-15000" name="amount" value="15000">
+                <label for="amount-15000">₹15000 feeds 10 children/year</label><br>
+
+                <input type="radio" id="amount-other" name="amount" value="other">
+                <label for="amount-other">Other Amount</label>
+                <input type="number" id="other-amount" name="other_amount" min="0" step="100"><br>
+            </div>
+
+            <label for="plate">I would also like to sponsor a steel meal plate worth ₹100:</label>
+            <input type="checkbox" id="plate" name="plate" value="100"><br><br>
+
+            <label for="citizenship">Select your citizenship:</label>
+            <select id="citizenship" name="citizenship" required>
+                <option value="indian">Indian Citizen</option>
+                <option value="foreign">Foreign National</option>
+            </select><br><br>
+
+            <label>Donor Details</label><br>
+            <select id="title" name="title" required>
+                <option value="mr">Mr</option>
+                <option value="mrs">Mrs</option>
+                <option value="ms">Ms</option>
+            </select><br>
+
+            <label for="name">Full Name*:</label>
+            <input type="text" id="name" name="name" required><br>
+
+            <label for="birthdate">Birthdate (dd-mm-yyyy):</label>
+            <input type="date" id="birthdate" name="birthdate"><br>
+
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" required><br>
+
+            <label for="whatsapp">WhatsApp Number:</label>
+            <input type="tel" id="whatsapp" name="whatsapp"><br>
+            <small>Please share your WhatsApp number for donation updates and receipts.</small><br>
+
+            <label for="alternate-mobile">Alternate Mobile Number:</label>
+            <input type="tel" id="alternate-mobile" name="alternate_mobile"><br>
+
+            <label for="pan">PAN CARD NO.*:</label>
+            <input type="text" id="pan" name="pan" required>
+            <small>To get the 80-G certificate, please enter your PAN number</small><br>
+
+            <label for="address">Address:</label>
+            <textarea id="address" name="address" rows="4"></textarea><br>
+
+            <label for="pin">Pin Code:</label>
+            <input type="text" id="pin" name="pin"><br>
+
+            <label for="state">State:</label>
+            <input type="text" id="state" name="state"><br>
+
+            <label for="city">City:</label>
+            <input type="text" id="city" name="city"><br>
+
+            <label>Captcha: 4 + 8 = </label>
+            <input type="text" id="captcha" name="captcha" required><br>
+
+            <div class="terms">
+                <input type="checkbox" id="terms" name="terms" required>
+                <label for="terms">I have read through the website's <a href="/privacy-policy" target="_blank">Privacy Policy</a> & <a href="/terms-and-conditions" target="_blank">Terms and Conditions</a> to make a donation.</label>
+            </div>
+
+            <button type="button" id="submit-btn">Donate</button>
+        </form>
+    </div>
+
+    <div class="receipt-container" id="receipt">
+        <h1>Krits Foundation Donation Receipt</h1>
+        <div class="receipt-details">
+            <p><strong>Donation Amount:</strong> ₹<span id="receipt-amount"></span></p>
+            <p><strong>Sponsor a Meal Plate:</strong> <span id="receipt-plate"></span></p>
+            <p><strong>Citizenship:</strong> <span id="receipt-citizenship"></span></p>
+            <p><strong>Name:</strong> <span id="receipt-name"></span></p>
+            <p><strong>Birthdate:</strong> <span id="receipt-birthdate"></span></p>
+            <p><strong>Email:</strong> <span id="receipt-email"></span></p>
+            <p><strong>WhatsApp Number:</strong> <span id="receipt-whatsapp"></span></p>
+            <p><strong>Alternate Mobile Number:</strong> <span id="receipt-alt-mobile"></span></p>
+            <p><strong>PAN Card Number:</strong> <span id="receipt-pan"></span></p>
+            <p><strong>Address:</strong> <span id="receipt-address"></span></p>
+            <p><strong>Pin Code:</strong> <span id="receipt-pin"></span></p>
+            <p><strong>State:</strong> <span id="receipt-state"></span></p>
+            <p><strong>City:</strong> <span id="receipt-city"></span></p>
+        </div>
+        <div class="printing" >
+            <button class="print" onclick="printReceipt()">Print</button>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('submit-btn').addEventListener('click', function() {
+            var amount = document.querySelector('input[name="amount"]:checked') ? document.querySelector('input[name="amount"]:checked').value : '';
+            if (amount == 'other') {
+                amount = document.getElementById('other-amount').value;
+            }
+            var plate = document.getElementById('plate').checked ? 'Yes' : 'No';
+            var citizenship = document.getElementById('citizenship').value;
+            var title = document.getElementById('title').value;
+            var name = document.getElementById('name').value;
+            var birthdate = document.getElementById('birthdate').value;
+            var email = document.getElementById('email').value;
+            var whatsapp = document.getElementById('whatsapp').value;
+            var alternate_mobile = document.getElementById('alternate-mobile').value;
+            var pan = document.getElementById('pan').value;
+            var address = document.getElementById('address').value;
+            var pin = document.getElementById('pin').value;
+            var state = document.getElementById('state').value;
+            var city = document.getElementById('city').value;
+            var captcha = document.getElementById('captcha').value;
+
+            if (captcha != "12") { 
+                alert("Captcha verification failed. Please try again.");
+                return;
+            }
+
+            document.getElementById('receipt-amount').textContent = amount;
+            document.getElementById('receipt-plate').textContent = plate;
+            document.getElementById('receipt-citizenship').textContent = citizenship;
+            document.getElementById('receipt-name').textContent = title + ' ' + name;
+            document.getElementById('receipt-birthdate').textContent = birthdate;
+            document.getElementById('receipt-email').textContent = email;
+            document.getElementById('receipt-whatsapp').textContent = whatsapp;
+            document.getElementById('receipt-alt-mobile').textContent = alternate_mobile;
+            document.getElementById('receipt-pan').textContent = pan;
+            document.getElementById('receipt-address').textContent = address;
+            document.getElementById('receipt-pin').textContent = pin;
+            document.getElementById('receipt-state').textContent = state;
+            document.getElementById('receipt-city').textContent = city;
+
+            document.getElementById('receipt').style.display = 'block';
+
+           
+            var formData = {
+                amount: amount,
+                plate: plate === 'Yes',
+                citizenship: citizenship,
+                title: title,
+                name: name,
+                birthdate: birthdate,
+                email: email,
+                whatsapp: whatsapp,
+                alternate_mobile: alternate_mobile,
+                pan: pan,
+                address: address,
+                pin: pin,
+                state: state,
+                city: city,
+                captcha: captcha
+            };
+
+            fetch('/submit-form', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(formData),
+            })
+            .then(response => response.text())
+            .then(data => console.log(data))
+            .catch((error) => {
+                console.error('Error:', error);
+            });
+        });
+
+        function printReceipt() {
+            window.print();
+        }
+    </script>
+</body>
+</html>

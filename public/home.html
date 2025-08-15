@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Krits Foundation</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.3/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet@1.9.3/dist/leaflet.js"></script>
+<!-- <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous"> -->
+
+</head>
+<body>
+    <div class="nav_bar">
+        <div class="heading">
+            <h1>Krits Foundation</h1>
+            <div class="nav_bar_links">
+                <a href="#" class="nav_selection">Home</a>
+                <a href="#shop" class="nav_selection">Shop</a>
+                <a href="#contact-us" class="nav_selection">Contact</a>
+                <a href="donation.html" class="donation_button">Donate</a>
+            </div>
+        </div>      
+       
+        
+    </div>
+
+    
+   
+<div class="video_back">
+    <video src="video_20240703_110338_edit.mp4" width="100%" height="880px"  autoplay muted loop id="myVideo"></video>
+    <div class="overlay-text" id="text-overlay">In the heart of our cities, millions live without basic necessities.</div>
+
+</div>
+<div class="difference">
+    <p>GET INVOLVED</p>
+    <h1>Let's Make Difference Today</h1>
+</div>
+<div class="boxes">
+    <div class="box1">
+        <img src="volenter.png" alt="volenter_img" >
+        <h2>Become A Volunteer</h2>
+        <p>Volunteers are the heart of our organization. We are always looking for people who
+            are passionate about making a difference in the lives of others.</p>
+        <button class="join_new">Join us</button>
+    </div>
+    <div class="box2">
+        <img src="icn_finger_shakehands_deal_business-512.webp" alt="shake hand" >
+        <h2>
+            Become A partner
+        </h2>
+        <p>
+            We are always looking for partners who share our vision and are committed to making a difference in the
+            lives of others. If you are interested in partnering with us, please contact us.</p>
+        <button >
+           <a href="#">Join us</a> 
+        </button>
+    </div>
+    <div class="box3">
+        <img src="3320498-200.png" alt="donation_img">
+        <h2>Make A Donation</h2>
+        <p>Every donation, no matter how small, makes a difference in the lives of those
+            who are in need. We are grateful for any support you can provide.</p>
+            <button class="donate_now"><a href="donation.html"> Donate Now</a></button>
+
+    </div>
+</div>
+<div class="trusted_support">
+    <h2>Krits Foundations</h2>
+    <h1>India's Most 
+         Trusted Support Donation Platfrom</h1>    
+    </div>
+<div class="donars_count">
+        <h3>100+</h3>
+        <p>Donors</p>
+        <h3>10+</h3>
+        <p>Corporate Partners</p>
+</div>
+</div>
+<div class="our_bussiness" >
+    <video src="invideo-ai-1080 Turning Waste into Eco-Friendly Plates & 2024-07-03.mp4" loop autoplay muted id="myVideo2">
+
+    </video>
+    
+</div>
+<div class="content_bu">
+    <h1>Our Bussiness</h1>
+    <p>
+        In our eco-conscious initiative, we utilize advanced machinery to transform waste coconut husks and grass into sustainable products. This innovative process not only reduces environmental impact but also promotes a circular economy by repurposing agricultural waste.
+    </p>
+    <button class="learnmore">Learn More</button>
+
+</div>
+<div class="Bussiness_partner">
+    <h1>Our Top Support Partners</h1>
+    
+   <a href="https://www.cybertron7.in"> <img src="Screenshot__146_-removebg-preview.png" alt="cy7_logo" width="100px" height="100px"></a>
+    <h2>Cybertron7</h2>
+</div>
+
+</div>
+<div class="for_more">
+    <h1>Sign Up, Stay Informed</h1>
+
+        <h3>Get regular updates on all that we are doing to change lives</h3>
+    <input type="text" name="email" id="email" placeholder="youremail@gmail.com">
+    <a href="#" onclick="subscribe()">Subscribe</a>
+
+
+
+
+</div>
+<div class="our_donations">
+    <h1>Our Donations</h1>
+    <p>
+        We are committed to making a positive impact in the lives of those in need. Our donations are
+        focused on providing essential resources to those who need it most. We believe that every
+        contribution, no matter how small, can make a difference in the lives of those we serve.
+        
+    </p>
+    </div>
+
+</div>
+
+<div class="slideshow-container">
+   
+
+    <div class="mySlides fade">
+      <div class="numbertext">1 / 3</div>
+      <img src="krits1.jpg" style="width:100%">
+      
+    </div>
+    
+    <div class="mySlides fade">
+      <div class="numbertext">2 / 3</div>
+      <img src="krits2.jpg" style="width:100%">
+      
+    </div>
+    
+    <div class="mySlides fade">
+      <div class="numbertext">3 / 3</div>
+      <img src="krits3d.jpg" style="width:100%">
+      
+    </div>
+    
+    </div>
+    <br>
+    
+    <div style="text-align:center">
+      <span class="dot"></span> 
+      <span class="dot"></span> 
+      <span class="dot"></span> 
+    </div>
+    
+    <div class="container" id="shop">
+        
+        
+        <div class="item">
+            <img src="bowl.jpeg" alt="Item 1">
+            <h2>Bowls</h2>
+            <p class="price">&#8377; 800<span class="discount">&#8377; 1200</span></p>
+            <button class="add-cart" onclick="addcart()">Add to Cart</button>
+        </div>
+        <div class="item">
+            <img src="spoons.jpeg" alt="Item 2">
+            <h2>Spoons</h2>
+            <p class="price">&#8377; 1000<span class="discount">&#8377; 1500</span></p>
+            <button class="add-cart" onclick="addcart()">Add to Cart</button>
+        </div>
+        <div class="item">
+            <img src="plates.jpeg" alt="Item 3">
+            <h2>Plates</h2>
+            <p class="price">&#8377; 1200<span class="discount">&#8377; 1800</span></p>
+            <button class="add-cart"onclick="addcart()" >Add to Cart</button>
+        </div>
+        <div class="item">
+            <img src="potandplate.jpeg" alt="Item 4">
+            <h2>Combo</h2>
+            <p class="price">&#8377; 1700<span class="discount">&#8377; 1900</span></p>
+            <button class="add-cart" onclick="addcart()">Add to Cart</button>
+        </div>
+    </div>
+    <div class="container2">
+        <h1>Nutritional Values of the Meals We Serve</h1>
+        <p>You helped us to make a difference in the lives of the children for the last 8 months this year.</p>
+        <p>Let's continue to work together for a prosperous and desirable future for them for the rest of the academic year.</p>
+        
+        <h2>Nutritional Components</h2>
+        <table>
+            <tr>
+                <th>Components</th>
+                <th>Primary</th>
+                <th>Upper Primary</th>
+            </tr>
+            <tr>
+                <td>Calories</td>
+                <td>450 Cal</td>
+                <td>700 Cal</td>
+            </tr>
+            <tr>
+                <td>Protein</td>
+                <td>12 gm</td>
+                <td>20 gm</td>
+            </tr>
+            <tr>
+                <td>Micro-nutrients</td>
+                <td colspan="2">Adequate quantities of micro-nutrients like Iron, Folic Acid, Vitamin-A, etc.</td>
+            </tr>
+        </table>
+    
+        <h2>How Can You Be Part of Feeding Meals to Children</h2>
+        <div class="buttons">
+            <a href="donation.html" class="donate">Donate Now</a>
+            <p>Contribute to feed nutritious meals to mid-day meal beneficiaries. Gain tax deduction under 80G of income tax act.</p>
+    
+            <a href="volenter.html" class="volunteer">Be a Social Volunteer</a>
+            <p>Be a voice of Krits Foundations by promoting our work on social media platforms, like our posts, and share with your friends and family.</p>
+    
+            <a href="sample.html" class="fundraise">Nutration</a>
+
+        </div>
+    </div>
+<div class="bottom">
+   <div class="contact-us" id="contact-us">
+    <h1>Contact Us</h1>
+    <p>For any queries, please contact us at:</p>
+    <p>Phone: +91 9676832291</p>
+    <p>Email: kritsfoundations@gmail.com</p>
+    <p>Kalasalingam university,madurai, India</p>
+    <div class="social_media">
+    
+        <a href="https://www.instagram.com/krits_foundation/"><i class="fab fa-instagram" id="instagram"> <span><ion-icon name="logo-instagram"></ion-icon></span></i></a>
+            
+   </div>
+
+
+   </div>
+   <div style="float: right; margin-top: -200px;">
+<input id="search-box" type="text" placeholder="Search for a location" style="width: 300px; margin-bottom: 10px; padding: 10px; background-color: transparent; ">
+<button onclick="searchLocation() "style="padding: 10px; background-color: green; color: white; font-size: 1.2em;">Search</button>
+<div id="map" style="height: 400px; width: 100%;  "></div>
+</div>
+
+   <div class="copyrights">
+    <p> &copy; Cybertron7 2022|| Krits Foundation.All rights Reserved</p>
+
+   </div>
+   
+
+
+</div>
+
+
+</body>
+<script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+<script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+<script>
+     const texts = [
+            "In the heart of our cities, millions live without basic necessities.",
+            "Every day is a struggle for clean water, food, and shelter.",
+            "Yet, hope and resilience are strong in these communities.",
+            "Your donation can change lives.",
+            "Provide education, healthcare, and a brighter future.",
+            "Join us in making a difference.",
+            "Donate today. Together, we can build a better tomorrow."
+        ];
+
+        let index = 0;
+        const overlay = document.getElementById('text-overlay');
+
+        function changeText() {
+            overlay.textContent = texts[index];
+            index = (index + 1) % texts.length;
+        }
+
+        setInterval(changeText, 5000);
+        let slideIndex = 0;
+showSlides();
+
+function showSlides() {
+  let i;
+  let slides = document.getElementsByClassName("mySlides");
+  let dots = document.getElementsByClassName("dot");
+  for (i = 0; i < slides.length; i++) {
+    slides[i].style.display = "none";  
+  }
+  slideIndex++;
+  if (slideIndex > slides.length) {slideIndex = 1}    
+  for (i = 0; i < dots.length; i++) {
+    dots[i].className = dots[i].className.replace(" active", "");
+  }
+  slides[slideIndex-1].style.display = "block";  
+  dots[slideIndex-1].className += " active";
+  setTimeout(showSlides, 2000); 
+}
+let vid = document.getElementById("myVideo");
+vid.playbackRate = 4;
+let vid2 = document.getElementById("myVideo2");
+vid2.playbackRate = 4;
+function subscribe(){
+    let email = document.getElementById("email").value;
+
+    window.alert(email+'  \nsubscribed succuessfully')
+
+
+}
+function addcart(){
+    window.alert("Item added to cart")
+}
+</script>
+<script>
+    // Initialize the map
+    var map = L.map('map').setView([51.505, -0.09], 13); // Default center coordinates
+  
+    // Add OpenStreetMap tiles
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '© OpenStreetMap contributors'
+    }).addTo(map);
+  
+    var marker;
+  
+    // Search function to find a location using Nominatim
+    function searchLocation() {
+      var query = document.getElementById('search-box').value;
+      if (!query) {
+        alert("Please enter a location to search.");
+        return;
+      }
+  
+      var url = 'https://nominatim.openstreetmap.org/search?format=json&q=' + encodeURIComponent(query);
+  
+      fetch(url)
+        .then(response => response.json())
+        .then(data => {
+          if (data.length > 0) {
+            var lat = data[0].lat;
+            var lon = data[0].lon;
+            var location = [lat, lon];
+  
+            // Center the map on the searched location
+            map.setView(location, 13);
+  
+            // Remove the previous marker, if any
+            if (marker) {
+              map.removeLayer(marker);
+            }
+  
+            // Add a marker at the searched location
+            marker = L.marker(location).addTo(map)
+              .bindPopup(data[0].display_name)
+              .openPopup();
+          } else {
+            alert("Location not found.");
+          }
+        })
+        .catch(error => {
+          console.log("Error searching for location:", error);
+          alert("Failed to search for the location.");
+        });
+    }
+  </script>
+  
+</html>
